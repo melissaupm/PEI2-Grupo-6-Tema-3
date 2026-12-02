@@ -39,7 +39,7 @@ from sistemalineal import my_Gauss, my_Jacobi, my_jacobi, my_jacobi_ia, my_LU
 
 #print(np.linalg.solve(matriz_estatica, vector_cargas)) #Validacion de resultados
 
-
+#---------------------------------------------------------------------------------------
 # APARTADO 2 - CALIBRACIÓN DEL MOTOR (regresión lineal)
 m_c = np.polyfit(voltaje_sensor, fuerza_real, 1) #Validacion de resultados, ajuste lineal de los datos experimentales, de grado del polinomio 1 (recta), coeficientes = np.array([m_c])
 #print("Los coeficientes de la recta de ajuste: la pendiente es", m_c[0], "y el término independiente es", m_c[1])
@@ -52,9 +52,19 @@ plt.title('Calibración del sensor de empuje')
 plt.plot(xn, yn, color = "blue", label='Ajuste lineal') 
 plt.legend() 
 plt.grid() 
-#plt.show() 
+plt.show() 
 
-#APARTADO 3 - PERFIL ATMOSFERICO (Sistema no lineal)
-#APARTADO 4 - BUSQUEDA DEL REGIMEN TRANSONICO (Interpolacion 1D)
-#APARTADO 5 - ACELEROMETRO VIRTUAL (Derivacion numerica)
+#---------------------------------------------------------------------------------------
+#APARTADO 3 - PERFIL ATMOSFERICO (Interpolacion 1D)
+
+#----------------------------------------------------------------------------------------
+#APARTADO 4 - BUSQUEDA DEL REGIMEN TRANSONICO (Sistema no lineal)
+from sistemanolineal import f, df, my_Newton, my_secante, my_bisection
+#print("El tiempo en el que el cohete alcanza el numero critico de Mach = 1.2 es:", my_Newton(f, df, 8.5), "s") 
+#print("El tiempo en el que el cohete alcanza el numero critico de Mach = 1.2 es:", my_secante(f, 0, 10), "s")
+
+#----------------------------------------------------------------------------------------
+#APARTADO 5 - ACELEROMETRO VIRTUAL (Dervacion numerica)
+
+#----------------------------------------------------------------------------------------
 #APARTADO 6 - ALTITUD APOGEO (Integracion numerica)
