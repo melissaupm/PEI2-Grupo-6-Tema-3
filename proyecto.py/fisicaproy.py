@@ -41,7 +41,9 @@ print("La fuerza de reaccion en cada apoyo es:",(my_Gauss(matriz_estatica, vecto
 # APARTADO 2 - CALIBRACIÓN DEL MOTOR (regresión lineal)
 #----------------------------------------------------------------------------------------
 from matematicasproy import my_linear_regression
-print("La ecuación de la recta de ajuste del voltaje emitido por el sensor piezoelectrico traducido a empuje es:", my_linear_regression(voltaje_sensor, fuerza_real))
+m, c = my_linear_regression(voltaje_sensor, fuerza_real)
+ecuacion = f"F = {m:.2f}·v + {c:.2f}"
+print("La ecuación de la recta de ajuste del voltaje emitido por el sensor piezoelectrico traducido a empuje es:", ecuacion)
 
 #---------------------------------------------------------------------------------------
 #APARTADO 3 - PERFIL ATMOSFERICO (Interpolacion 1D)
