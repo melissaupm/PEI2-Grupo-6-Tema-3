@@ -86,8 +86,8 @@ def my_linear_regression(a,B):
     matriz_tranformada = np.matmul(a_transposed, a)
     vector_tranformado = np.matmul(a_transposed, B)
     resultados = my_Gauss(matriz_tranformada, vector_tranformado)
-    ecuación = f"F= {resultados[1]}*V +{resultados[0]}"
-    return resultados[0], resultados[1]
+    ecuación =f"F = {resultados[1]:.2f}·V " f"{resultados[0]:+.2f}"
+    return ecuacion, resultados[0], resultados[1]
 
 
 # # ******************************************************************
