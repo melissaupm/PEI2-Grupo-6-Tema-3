@@ -74,7 +74,7 @@ def a(t):
     return np.sqrt(gamma*R*T(t))
 def M(t):
     return v(t)/a(t)
-def f(t): #Creamos esta funcion para poder usar los sistemas no lineales y clacular sus raices
+def f(t): #Creamos esta funcion para poder usar los metodos de resolucion de sistemas no lineales y clacular sus raices
     return M(t)-1.2 
 def df(t):
     h=1e-5
